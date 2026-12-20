@@ -41,7 +41,8 @@ UK-fuel-price-monitor/
 │   └── brand_types.csv           ← which brand is an oil major, forecourt chain, supermarket or independent
 ├── src/
 │   ├── collect.py                ← the robot: collects website prices
-│   └── analyze.py                ← checks the data and makes the summary tables
+│   ├── analyze.py                ← checks the data and makes the summary tables
+│   └── analyze_nearby.py         ← compares nearby stations (run by hand)
 ├── data/
 │   ├── raw/
 │   │   ├── e10_prices.csv        ← THE MAIN DATA: 30 new rows every 3 hours
@@ -74,6 +75,8 @@ It waits 3 seconds between requests so it doesn't overload the website. If one s
 1. checks the data and writes the results to `data/analysis/validation_report.csv`: number of rows and runs, missing prices, duplicates, prices outside a normal range (100–250p), brands without a group;
 2. writes summary tables for the **latest run**, each with lowest, highest and average price, **spread** (highest minus lowest) and the **saving on a 50-litre tank** (spread × 50 litres): `summary_overall.csv`, `summary_by_nation.csv`, `summary_by_brand.csv`, `summary_by_brand_type.csv`;
 3. writes `latest_by_station.csv` (all 30 stations, cheapest first) and `trend_by_run.csv` (average price per run for each nation and the UK, to show change over time).
+
+**`src/analyze_nearby.py`: the neighbour comparison.** Added later and **run by hand (the robot does not run it)**. For the latest run, it compares the stations found by the same search postcode. For each area it shows the cheapest and dearest station, the spread, the saving on a 50-litre tank, the straight-line distance between the two stations, and how many days ago each price was last reported. It does not change or delete any price. It prints a short data check, for example how many prices are older than 3 days. The result is saved as `data/analysis/nearby_comparison.csv`.
 
 **`docs/index.html`: the dashboard.** A web page with key numbers (average, cheapest, most expensive, spread, 50-litre saving), bar charts by nation, brand type and brand, a line chart of prices over time and a sortable table of all 30 stations. It contains no data itself: when it opens, it reads `data/raw/e10_prices.csv` and `config/brand_types.csv` from this repository and calculates everything. So it always shows the latest prices.
 
@@ -123,6 +126,7 @@ You don't need to. GitHub runs it automatically. To try it yourself:
 pip install -r requirements.txt
 python src/collect.py
 python src/analyze.py
+python src/analyze_nearby.py
 ```
 
 ## Good practice we follow
