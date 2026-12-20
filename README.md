@@ -78,7 +78,15 @@ It waits 3 seconds between requests so it doesn't overload the website. If one s
 
 **`src/analyze_nearby.py`: the neighbour comparison.** Added later and **run by hand (the robot does not run it)**. For the latest run, it compares the stations found by the same search postcode. For each area it shows the cheapest and dearest station, the spread, the saving on a 50-litre tank, the straight-line distance between the two stations, and how many days ago each price was last reported. It does not change or delete any price. It prints a short data check, for example how many prices are older than 3 days. The result is saved as `data/analysis/nearby_comparison.csv`.
 
-**`docs/index.html`: the dashboard.** A web page with key numbers (average, cheapest, most expensive, spread, 50-litre saving), bar charts by nation, brand type and brand, a line chart of prices over time and a sortable table of all 30 stations. It contains no data itself: when it opens, it reads `data/raw/e10_prices.csv` and `config/brand_types.csv` from this repository and calculates everything. So it always shows the latest prices.
+**`docs/index.html`: the dashboard.** A web page that reads `data/raw/e10_prices.csv`, `config/brand_types.csv` and `config/stations.csv` from this repository every time it opens and calculates everything itself, so it always shows the latest prices. It has:
+- **a period filter** at the top (latest collection, last 24 hours, last 7 days, all data, or your own from–to dates). It changes every number, chart, map and table on the page;
+- **key numbers**: average, cheapest and most expensive station, spread, and the saving on a 50-litre tank;
+- **average price by nation, brand type and brand**, each with a dashed UK-average line. **Click any bar** to see the stations in that group, their latest, average, lowest and highest prices, how often they changed price, how old each price is, and a price-history chart;
+- **prices over time**, by nation and for the UK, with weekends shaded;
+- **price changes**: every time a station changed its price, when, and by how much (competitor moves);
+- **nearby comparison**: within each search area, the cheapest and the most expensive station, the possible saving and the distance between them (the same method as `src/analyze_nearby.py`);
+- **price freshness**: how many days since each station last reported its price, with a list of prices older than 7 days;
+- **a map** (nations shaded by average price, stations as dots) and **a sortable table** of all 30 stations.
 
 **`.github/workflows/collect.yml`: the alarm clock.** Tells GitHub to start a fresh computer every 3 hours, install Python, run the robot and the analyst, and save the new data back into this repository. You can see every run under the **Actions** tab. To run it immediately, open Actions → "Collect E10 prices" → **Run workflow**.
 
