@@ -1,7 +1,7 @@
 check,value
-total_rows,3210
-collection_runs,107
-rows_with_price,3210
+total_rows,3240
+collection_runs,108
+rows_with_price,3240
 rows_without_price,0
 duplicate_rows_same_run_same_station,0
 prices_outside_100_250p,0
