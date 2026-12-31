@@ -2,9 +2,9 @@ brand,stations,min_pence,max_pence,average_pence,spread_pence,saving_50l_gbp
 Maxol,2,135.9,137.9,136.9,2.0,1.0
 Sainsburys,3,136.9,141.9,138.6,5.0,2.5
 Circle K,1,139.9,139.9,139.9,0.0,0.0
+Texaco,4,136.9,149.9,141.4,13.0,6.5
 Applegreen UK,1,142.8,142.8,142.8,0.0,0.0
 Tesco,2,141.9,143.9,142.9,2.0,1.0
-Texaco,4,138.9,149.9,143.2,11.0,5.5
 Saltney Service Station,1,143.9,143.9,143.9,0.0,0.0
 Asda,2,141.9,145.9,143.9,4.0,2.0
 Clyde Tunnel Service Station Ltd,1,146.9,146.9,146.9,0.0,0.0
